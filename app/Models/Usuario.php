@@ -3,14 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Usuario extends Authenticatable implements JWTSubject
+class Usuario extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'usuarios';
 
@@ -24,34 +24,18 @@ class Usuario extends Authenticatable implements JWTSubject
 
     protected $hidden = [
         'password',
-        'remember_token',
     ];
 
     protected function casts(): array
     {
         return [
-            'password' => 'hashed',
             'activo' => 'boolean',
+            'password' => 'hashed',
         ];
     }
 
     public function rol(): BelongsTo
     {
         return $this->belongsTo(Rol::class, 'rol_id');
-    }
-
-    public function clientes(): HasMany
-    {
-        return $this->hasMany(Cliente::class, 'user_id');
-    }
-
-    public function getJWTIdentifier(): mixed
-    {
-        return $this->getKey();
-    }
-
-    public function getJWTCustomClaims(): array
-    {
-        return [];
     }
 }

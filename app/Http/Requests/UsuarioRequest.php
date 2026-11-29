@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UsuariosRequest extends FormRequest
+class UsuarioRequest extends FormRequest
 {
     public function authorize(): bool
     {
