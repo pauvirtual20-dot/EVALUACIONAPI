@@ -13,32 +13,68 @@ class UsuarioController extends Controller
 
     public function index()
     {
-        return response()->json($this->usuarioService->getAll(), 200);
+        $registros = $this->usuarioService->getAll();
+
+        return response()->json([
+            'message' => 'Se listaron los usuarios correctamente',
+            'data' => $registros
+        ], 200);
     }
 
     public function store(Request $request)
     {
         $usuario = $this->usuarioService->create($request->all());
 
-        return response()->json($usuario, 201);
+        return response()->json([
+            'message' => 'El usuario se creó correctamente',
+            'data' => $usuario
+        ], 201);
     }
 
-    public function show(string $id)
+    public function show(int $id)
     {
-        return response()->json($this->usuarioService->getById((int) $id), 200);
+        $usuario = $this->usuarioService->getById($id);
+
+        if (!$usuario) {
+            return response()->json([
+                'message' => 'No se encontró el usuario con ese id'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Se listó el registro correctamente',
+            'data' => $usuario
+        ], 200);
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, int $id)
     {
-        $usuario = $this->usuarioService->update((int) $id, $request->all());
+        $usuario = $this->usuarioService->update($id, $request->all());
 
-        return response()->json($usuario, 200);
+        if (!$usuario) {
+            return response()->json([
+                'message' => 'No se encontró el usuario con ese id'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Se actualizó el registro correctamente',
+            'data' => $usuario
+        ], 200);
     }
 
-    public function destroy(string $id)
+    public function destroy(int $id)
     {
-        $this->usuarioService->delete((int) $id);
+        $eliminado = $this->usuarioService->delete($id);
 
-        return response()->json(['message' => 'Eliminado correctamente'], 200);
+        if (!$eliminado) {
+            return response()->json([
+                'message' => 'No se encontró el usuario con ese id'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'El usuario se eliminó correctamente'
+        ], 200);
     }
 }

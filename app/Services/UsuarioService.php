@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Interfaces\UsuarioInterface;
 
-class UsuariosService
+class UsuarioService
 {
     protected UsuarioInterface $usuarioRepository;
 

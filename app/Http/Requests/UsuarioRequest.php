@@ -33,7 +33,7 @@ class UsuarioRequest extends FormRequest
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users', 'correo')->ignore($usuarioId, 'id'),
+                Rule::unique('usuario', 'correo')->ignore($usuarioId, 'id'),
             ],
             'correo_verificado' => [
                 'nullable',
