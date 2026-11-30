@@ -1,3 +1,71 @@
+<<<<<<< HEAD
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: evaluacion_api
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: ${APP_KEY:-}
+      CACHE_STORE: file
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: evaluacion_api
+      DB_USERNAME: postgres
+      DB_PASSWORD: "1234"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - red_api
+    
+
+  db:
+    image: postgres:15-alpine
+    container_name: evaluacion_api_postgres_container
+    environment:
+      POSTGRES_DB: evaluacion_api
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    networks:
+      - red_api
+    volumes:
+      - pgdata_camuad:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evaluacion_api"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+ 
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: evaluacion_api_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@.com
+      PGADMIN_DEFAULT_PASSWORD: 1234
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - red_api
+ 
+volumes:
+  pgdata_camuad:
+ 
+networks:
+  red_api:
+=======
 ﻿services:
   app:
     container_name: evaluacion_api
@@ -57,4 +125,5 @@ volumes:
 
 networks:
   red_privada:
+>>>>>>> origin/develop
     driver: bridge
