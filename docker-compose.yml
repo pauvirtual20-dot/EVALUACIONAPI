@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: codemix_app_container
+    container_name: evaluacion_api
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
@@ -12,7 +12,7 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: db
       DB_PORT: 5432
-      DB_DATABASE: Inventario_codemix
+      DB_DATABASE: evaluacion_api
       DB_USERNAME: postgres
       DB_PASSWORD: "1234"
     ports:
@@ -28,9 +28,9 @@ services:
 
   db:
     image: postgres:15-alpine
-    container_name: codemix_postgres_container
+    container_name: evaluacion_api_postgres_container
     environment:
-      POSTGRES_DB: Inventario_codemix
+      POSTGRES_DB: evaluacion_api
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234
     ports:
@@ -48,9 +48,9 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: codemix_pgadmin_container
+    container_name: evaluacion_api_pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@codemix.com
+      PGADMIN_DEFAULT_EMAIL: admin@.com
       PGADMIN_DEFAULT_PASSWORD: 1234
     ports:
       - "5050:80"
