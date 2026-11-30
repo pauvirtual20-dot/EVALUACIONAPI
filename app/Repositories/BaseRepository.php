@@ -16,15 +16,14 @@ class BaseRepository implements BaseInterface
 
     public function getAll()
     {
-        return $this->model->all();  
+        return $this->model->all();
     }
 
-    public function getById($id)
+    public function getById(int $id)
     {
-        $registro = $this->model->find($id);  
+        $registro = $this->model->find($id);
 
-        if(!$registro)
-        {
+        if (!$registro) {
             return null;
         }
 
@@ -33,15 +32,14 @@ class BaseRepository implements BaseInterface
 
     public function create(array $data)
     {
-        return $this->model->create($data); 
+        return $this->model->create($data);
     }
 
-    public function update($id, array $data)
+    public function update(int $id, array $data)
     {
         $registro = $this->model->find($id);
 
-        if(!$registro)
-        {
+        if (!$registro) {
             return null;
         }
 
@@ -50,13 +48,14 @@ class BaseRepository implements BaseInterface
         return $registro->fresh();
     }
 
-    public function delete($id)
+    public function delete(int $id)
     {
         $registro = $this->model->find($id);
-        if(!$registro)
-        {
+
+        if (!$registro) {
             return null;
         }
+
         return $registro->delete();
     }
 }
