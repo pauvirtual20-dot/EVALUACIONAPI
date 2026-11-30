@@ -3,37 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
 
-class User extends Authenticatable
+class Cliente extends Model
 {
-    use HasFactory, Notifiable;
+    use HasFactory;
 
-    protected $table = 'users';
-
-    protected $primaryKey = 'id';
+    protected $table = "clientes";
 
     protected $fillable = [
-        'tipo_de_documento',
-        'numero_de_documento',
-        'nombres',
-        'apellidos',
-        'correo',
-        'telefono',
-        'direccion'
+        "tipo_de_documento",
+        "numero_de_documento",
+        "nombres",
+        "apellidos",
+        "correo",
+        "telefono",
+        "direccion"
     ];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
 }
