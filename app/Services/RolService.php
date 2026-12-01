@@ -31,19 +31,19 @@ class RolService
         return $this->rolRepository->create($data);
     }
     public function update(int $id, array $data){
-        return $this->rolInterface->update($id,$data);
+        return $this->rolRepository->update($id,$data);
     }
     public function delete(int $id){
-        return $this->rolInterface->delete($id);
+        return $this->rolRepository->delete($id);
     }
     public function findById( int $id_rol){
-        return $this->rolInterface->findById($id_rol);
+        return $this->rolRepository->findById($id_rol);
     }
     public function findByName(string $name){
-        return $this->rolInterface->findByName($name);
+        return $this->rolRepository->findByName($name);
     }
     public function findByDescription(string $description){
-        return $this->rolInterface->findByDescription($description);
+        return $this->rolRepository->findByDescription($description);
     }
 
 }

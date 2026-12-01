@@ -2,7 +2,7 @@
 
 namespace App\Interfaces;
 
-interface InterfaceRol extends BaseInterface
+interface RolInterface extends BaseInterface
 {
     public function findById( int $id_rol);
     public function findByName(string $name);

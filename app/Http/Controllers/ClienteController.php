@@ -10,7 +10,6 @@ class ClienteController extends Controller
     public function __construct(private ClienteService $clienteService)
     {
     }
-
     // Traer todos los registros
     public function index()
     {

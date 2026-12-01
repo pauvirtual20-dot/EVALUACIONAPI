@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Rol extends Model
 {
@@ -15,12 +17,12 @@ class Rol extends Model
     ];
 
 public function usuario()
-    {
-        return $this->hasMany(Usuario::class, 'id_rol');
-    }
+{
+    return $this->hasMany(Usuario::class, 'rol_id', 'id_rol');
+}
 
 public function permissions(): array{
-        return config('rol.'.$this->nombre_rol, []);
+        return config('rol.'.$this->name, []);
     }
 
 
