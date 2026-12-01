@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
-class Usuario extends Model
+class Usuario extends Authenticatable implements JWTSubject
 {
     use HasFactory;
     use SoftDeletes;
@@ -34,8 +35,38 @@ class Usuario extends Model
         ];
     }
 
- public function rol(): BelongsTo
-  {
-    return $this->belongsTo(Rol::class, 'rol_id', 'id_rol');
-  }
+    public function rol(): BelongsTo
+    {
+        return $this->belongsTo(Rol::class, 'rol_id', 'id_rol');
+    }
+
+    public function role(): BelongsTo
+    {
+        return $this->rol();
+    }
+
+    public function getRoleName(): ?string
+    {
+        $rol = $this->relationLoaded('role') ? $this->role : $this->rol;
+
+        return $rol?->nombre ?? $rol?->name;
+    }
+
+    public function getPermissions(): array
+    {
+        return [];
+    }
+
+    public function getJWTIdentifier(): mixed
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims(): array
+    {
+        return [
+            'rol_id' => $this->rol_id,
+            'role' => $this->getRoleName(),
+        ];
+    }
 }
