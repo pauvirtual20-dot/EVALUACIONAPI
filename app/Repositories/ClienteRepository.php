@@ -14,12 +14,12 @@ class ClienteRepository extends BaseRepository implements ClienteInterface
 
     public function findByDocumento(string $numeroDocumento)
     {
-        return $this->model->where("numero_documento", $numeroDocumento)->first();
+        return $this->model->where("numero_documento", $numeroDocumento)->get();
     }
 
     public function findByEmail(string $correo)
     {
-        return $this->model->where("correo", $correo)->first();
+        return $this->model->where("correo", $correo)->get();
     }
 
     public function findByName(string $nombre)

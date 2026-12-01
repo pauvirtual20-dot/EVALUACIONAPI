@@ -34,8 +34,8 @@ class Usuario extends Model
         ];
     }
 
-    public function rol(): BelongsTo
-    {
-        return $this->belongsTo(Rol::class, 'rol_id');
-    }
+ public function rol(): BelongsTo
+  {
+    return $this->belongsTo(Rol::class, 'rol_id', 'id_rol');
+  }
 }

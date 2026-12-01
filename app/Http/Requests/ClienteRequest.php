@@ -22,9 +22,9 @@ class ClienteRequest extends FormRequest
             'user_id' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'integer',
-                'exists:users,id'
+                'exists:usuarios,id'
             ],
-            'tipo_documento' => [
+            'tipo_de_documento' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
                 'max:30'
