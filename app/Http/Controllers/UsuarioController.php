@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\UsuariosService;
+use App\Services\UsuarioService;
 use Illuminate\Http\Request;
 
 class UsuarioController extends Controller
@@ -75,6 +75,42 @@ class UsuarioController extends Controller
 
         return response()->json([
             'message' => 'El usuario se eliminó correctamente'
+        ], 200);
+    }
+
+    public function findByEmail(string $correo)
+    {
+        $usuario = $this->usuarioService->getByEmail($correo);
+
+        if (!$usuario) {
+            return response()->json([
+                'message' => 'No se encontró el usuario con ese correo'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Se consultó el usuario correctamente',
+            'data' => $usuario
+        ], 200);
+    }
+
+    public function findByName(string $nombre)
+    {
+        $usuarios = $this->usuarioService->getByName($nombre);
+
+        return response()->json([
+            'message' => 'Se consultaron los usuarios correctamente',
+            'data' => $usuarios
+        ], 200);
+    }
+
+    public function findByRol(int $rol_id)
+    {
+        $usuarios = $this->usuarioService->getByRolId($rol_id);
+
+        return response()->json([
+            'message' => 'Se consultaron los usuarios por rol correctamente',
+            'data' => $usuarios
         ], 200);
     }
 }

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger("user_id")-> unique();
+            $table->unsignedBigInteger("usuario_id")-> unique();
             $table->string("tipo_de_documento", 30);
             $table->string("numero_documento", 30)-> unique();
             $table->string("nombres", 150);
@@ -25,7 +25,11 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
             
+<<<<<<<< HEAD:database/migrations/03_create_clientes_table.php
             $table->foreign("user_id")->references("id")->on("usuarios")->onDelete("cascade");
+========
+            $table->foreign("usuario_id")->references("id")->on("usuarios")->onDelete("cascade");
+>>>>>>>> feature/gaitan:database/migrations/2026_11_30_000001_create_clientes_table.php
         });
     }
 
