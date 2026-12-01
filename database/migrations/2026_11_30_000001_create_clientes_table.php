@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger("user_id")-> unique();
+            $table->unsignedBigInteger("usuario_id")-> unique();
             $table->string("tipo_de_documento", 30);
             $table->string("numero_documento", 30)-> unique();
             $table->string("nombres", 150);
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
             
-            $table->foreign("user_id")->references("id")->on("user")->onDelete("cascade");
+            $table->foreign("usuario_id")->references("id")->on("usuarios")->onDelete("cascade");
         });
     }
 

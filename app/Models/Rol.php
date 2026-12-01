@@ -2,32 +2,29 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Rol extends Model
 {
-    use hasFactory,softDeletes;
+    use HasFactory, SoftDeletes;
+
     protected $table = 'rol';
     protected $primaryKey = 'id_rol';
-    protected $fillable=[
+
+    protected $fillable = [
         'name',
-        'description'
+        'description',
     ];
 
-public function usuario()
+    public function usuario()
     {
         return $this->hasMany(Usuario::class, 'id_rol');
     }
 
-public function permissions(): array{
+    public function permissions(): array
+    {
         return config('rol.'.$this->nombre_rol, []);
     }
-
-
-
 }
-
-
-
-
-
