@@ -4,11 +4,11 @@ namespace App\Repositories;
 
 use App\Models\Rol;
 use Carbon\Carbon;
-use App\Interfaces\InterfaceRol;
+use App\Interfaces\RolInterface;
 
 class  AccesoRepository extends BaseRepository implements InterfaceRol {  
 
-        public function __construct(Roles $rol)
+        public function __construct(Rol $rol)
     {
         parent::__construct($rol);
     }

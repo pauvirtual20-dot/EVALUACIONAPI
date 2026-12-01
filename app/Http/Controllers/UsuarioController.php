@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\UsuarioService;
+use App\Services\UsuariosService;
 use Illuminate\Http\Request;
 
 class UsuarioController extends Controller
